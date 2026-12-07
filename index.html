@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOOM CLEPSYDRA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-mark">⌛</span>
+          <div>
+            <p>CHRONOCRAFT ARCHIVE</p>
+            <h1>LOOM CLEPSYDRA</h1>
+          </div>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span>
+          <span>CHRONOLOCK ACTIVE</span>
+        </div>
+      </header>
+
+      <section id="introPage" class="intro-page">
+        <div class="intro-copy">
+          <div class="intro-art" aria-hidden="true">
+            <span class="orbit orbit-one"></span>
+            <span class="orbit orbit-two"></span>
+            <span class="intro-hourglass">⌛</span>
+            <span class="intro-star star-one">✦</span>
+            <span class="intro-star star-two">✧</span>
+          </div>
+          <div class="intro-text">
+            <p class="eyebrow">A TEN-CHAPTER CHRONOCRAFT ADVENTURE</p>
+            <h2>Stitch time<br /><em>back together.</em></h2>
+            <p class="story">The Loom has scattered the hours across a broken timeline. Leap through forgotten eras, gather their glowing threads, and awaken the gate at the end of every chapter.</p>
+            <div class="intro-actions">
+              <button id="playButton" class="primary-button">▶ &nbsp; PLAY</button>
+              <button id="guideButton" class="secondary-button">HOW TO PLAY</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign">
+          <div class="section-title">
+            <div><span>THE CHRONICLE</span><h3>10 levels. One lost hour.</h3><p class="chapter-hint">Choose any chapter below, or use NEXT LEVEL during play.</p></div>
+            <span class="chapter-count">01 — 10</span>
+          </div>
+          <div class="level-grid">
+            <button class="level-card" type="button" data-level="0" aria-label="Play chapter 1: The First Thread"><b>01</b><span>THE FIRST THREAD</span><i>Awakening</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="1" aria-label="Play chapter 2: Ember Archive"><b>02</b><span>EMBER ARCHIVE</span><i>Kindling</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="2" aria-label="Play chapter 3: The Sunken Minute"><b>03</b><span>THE SUNKEN MINUTE</span><i>Undertow</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="3" aria-label="Play chapter 4: Ghosts of Noon"><b>04</b><span>GHOSTS OF NOON</span><i>Echoes</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="4" aria-label="Play chapter 5: The Glass Orchard"><b>05</b><span>THE GLASS ORCHARD</span><i>Fracture</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="5" aria-label="Play chapter 6: Winter's Pendulum"><b>06</b><span>WINTER'S PENDULUM</span><i>Stillness</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="6" aria-label="Play chapter 7: The Brass Labyrinth"><b>07</b><span>THE BRASS LABYRINTH</span><i>Disarray</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="7" aria-label="Play chapter 8: Blue Hour"><b>08</b><span>BLUE HOUR</span><i>Reckoning</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="8" aria-label="Play chapter 9: The Last Sand"><b>09</b><span>THE LAST SAND</span><i>Threshold</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+            <button class="level-card" type="button" data-level="9" aria-label="Play chapter 10: Loom Eternal"><b>10</b><span>LOOM ETERNAL</span><i>Restoration</i><small class="level-stars" aria-label="No stars yet">☆☆☆</small></button>
+          </div>
+          <div class="manual-strip">
+            <div class="manual-icon">⌘</div>
+            <div><strong>FIELD MANUAL</strong><p>Move, jump, collect every thread, avoid the clockwork, then enter the Temporal Gate.</p></div>
+            <button id="guideButtonBottom" aria-label="Open the field manual">OPEN GUIDE <span>↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameLayout" class="game-layout hidden">
+        <aside class="panel left-panel">
+          <div class="panel-heading">
+            <span id="levelLabel">01</span>
+            <h2>THREAD INVENTORY</h2>
+          </div>
+          <div class="threads">
+            <div class="thread-row" data-thread="amber">
+              <span class="thread-swatch amber"></span>
+              <div>
+                <strong>AMBER</strong>
+                <small>MOMENTUM</small>
+              </div>
+              <b id="amberCount">0</b>
+            </div>
+            <div class="thread-row" data-thread="violet">
+              <span class="thread-swatch violet"></span>
+              <div>
+                <strong>VIOLET</strong>
+                <small>MEMORY</small>
+              </div>
+              <b id="violetCount">0</b>
+            </div>
+            <div class="thread-row" data-thread="cyan">
+              <span class="thread-swatch cyan"></span>
+              <div>
+                <strong>CYAN</strong>
+                <small>FUTURE</small>
+              </div>
+              <b id="cyanCount">0</b>
+            </div>
+          </div>
+
+          <div class="objective">
+            <span>OBJECTIVE</span>
+            <p id="objectiveText">Collect every thread and reach the Temporal Gate.</p>
+          </div>
+
+          <div class="controls">
+            <div><kbd>A</kbd><kbd>D</kbd><span>MOVE</span></div>
+            <div><kbd>W</kbd><span>JUMP</span></div>
+            <div><kbd>E</kbd><span>WEAVE</span></div>
+            <div><kbd>R</kbd><span>RESTART</span></div>
+          </div>
+        </aside>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="540" aria-label="Loom Clepsydra game"></canvas>
+          <div class="vignette"></div>
+          <div id="hud" class="hud">
+            <span>THREADS</span>
+            <strong><b id="hudCount">0</b> / <span id="hudTarget">8</span></strong>
+          </div>
+          <div class="chapter-navigation">
+            <button id="nextChapterButton" type="button" title="Skip directly to the next chapter">NEXT LEVEL →</button>
+            <button id="chapterSelectButton" type="button">LEVEL SELECT</button>
+          </div>
+          <div id="message" class="message">THE WEAVING BEGINS</div>
+          <div id="startOverlay" class="overlay">
+            <div id="overlayContent" class="overlay-content">
+              <div class="hourglass">⌛</div>
+              <p id="overlayEyebrow">THE CHRONOLOCK HAS AWAKENED</p>
+              <h2 id="overlayTitle">Reweave the lost hour</h2>
+              <button id="startButton">ENTER THE LOOM</button>
+            </div>
+            <div id="completionBoard" class="completion-board" hidden>
+              <p id="boardEyebrow" class="board-eyebrow">CHAPTER COMPLETE</p>
+              <h2 id="boardTitle">THE FIRST THREAD</h2>
+              <div id="earnedStars" class="earned-stars" role="img" aria-label="0 stars">☆☆☆</div>
+              <p id="starRating" class="star-rating">TIMEKEEPER</p>
+              <p class="star-guide">3 stars: 60%+ sand left · 2 stars: 30%+ · 1 star: finish</p>
+              <div class="board-stats">
+                <div><span>THREADS</span><b id="boardThreads">0 / 8</b></div>
+                <div><span>SAND LEFT</span><b id="boardTime">0s</b></div>
+              </div>
+              <p id="boardMessage" class="board-message">The timeline fragment is restored.</p>
+              <div class="board-actions">
+                <button id="boardNextButton" class="board-primary" type="button">NEXT LEVEL</button>
+                <button id="boardReplayButton" type="button">REPLAY</button>
+                <button id="boardSelectButton" type="button">LEVEL SELECT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel right-panel">
+          <div class="panel-heading">
+            <span>02</span>
+            <h2>TIME RESERVE</h2>
+          </div>
+
+          <div class="sand-gauge">
+            <div class="gauge-label">
+              <span>SANDS REMAINING</span>
+              <b id="timeText">60s</b>
+            </div>
+            <div class="gauge-track"><div id="timeBar" class="gauge-fill"></div></div>
+          </div>
+
+          <div class="codex">
+            <span>LIVE CODEX</span>
+            <div class="codex-card">
+              <div id="codexIcon" class="codex-icon">◈</div>
+              <div>
+                <strong id="codexTitle">THE FIRST THREAD</strong>
+                <p id="codexText">Sand remembers what the clock forgets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="gate-status">
+            <span>TEMPORAL GATE</span>
+            <div class="gate-row">
+              <div class="gate-rune">⌁</div>
+              <div class="gate-lines">
+                <i id="gateLine1"></i>
+                <i id="gateLine2"></i>
+                <i id="gateLine3"></i>
+              </div>
+              <b id="gateText">LOCKED</b>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="guideModal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="guide-card">
+          <button id="closeGuide" class="close-guide" aria-label="Close guide">×</button>
+          <p class="eyebrow">FIELD MANUAL / CHRONOCRAFT ARCHIVE</p>
+          <h2 id="guideTitle">How to weave time</h2>
+          <p class="guide-intro">Each chapter is a side-scrolling platform challenge. Recover all the colored threads to unlock that chapter's Temporal Gate.</p>
+          <div class="guide-controls">
+            <div><span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></span><b>MOVE</b></div>
+            <div><span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>SPACE</kbd></span><b>JUMP</b></div>
+            <div><span><kbd>E</kbd></span><b>WEAVE — restore 2 seconds</b></div>
+            <div><span><kbd>R</kbd></span><b>RESTART CHAPTER</b></div>
+          </div>
+          <ol class="guide-steps">
+            <li><b>01</b><span>Collect every glowing thread. Amber, violet, and cyan all count.</span></li>
+            <li><b>02</b><span>Jump over the clockwork spikes and use platforms to cross the timeline.</span></li>
+            <li><b>03</b><span>Reach the arch once its runes light up. Complete all ten levels to restore the lost hour.</span></li>
+          </ol>
+          <button id="guidePlayButton" class="primary-button">GOT IT — PLAY</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
