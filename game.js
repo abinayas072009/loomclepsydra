@@ -17,7 +17,9 @@ const chapters = [
   { name: "LOOM ETERNAL", theme: "Restoration", tint: "#d7c27a" }
 ];
 const starStorageKey = "loom-clepsydra-level-stars";
+const bestTimeStorageKey = "loom-clepsydra-best-times";
 const bestStars = loadBestStars();
+const bestTimes = loadBestTimes();
 
 let running = false;
 let paused = false;
@@ -181,6 +183,27 @@ function saveBestStars() {
     localStorage.setItem(starStorageKey, JSON.stringify(bestStars));
   } catch (error) {
     console.warn("Could not save level stars.", error);
+  }
+}
+
+function loadBestTimes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(bestTimeStorageKey) || "[]");
+    return Array.from({ length: chapters.length }, (_, index) => {
+      const time = Array.isArray(saved) ? saved[index] : null;
+      return typeof time === "number" && Number.isFinite(time) && time >= 0 ? time : null;
+    });
+  } catch (error) {
+    console.warn("Could not load saved level times.", error);
+    return Array(chapters.length).fill(null);
+  }
+}
+
+function saveBestTimes() {
+  try {
+    localStorage.setItem(bestTimeStorageKey, JSON.stringify(bestTimes));
+  } catch (error) {
+    console.warn("Could not save best level times.", error);
   }
 }
 
@@ -468,6 +491,11 @@ function completeLevel() {
   updatePauseButton();
   const remainingRatio = timeLeft / levelTime;
   const stars = remainingRatio >= 0.6 ? 3 : remainingRatio >= 0.3 ? 2 : 1;
+  const completionTime = Math.ceil(levelTime - timeLeft);
+  if (bestTimes[currentLevel] === null || completionTime < bestTimes[currentLevel]) {
+    bestTimes[currentLevel] = completionTime;
+    saveBestTimes();
+  }
   bestStars[currentLevel] = Math.max(bestStars[currentLevel], stars);
   saveBestStars();
   updateLevelCards();
@@ -488,6 +516,7 @@ function completeLevel() {
     : stars === 2 ? "TIME KEEPER" : "THREAD SURVIVOR";
   document.getElementById("boardThreads").textContent = `${collected} / ${threads.length}`;
   document.getElementById("boardTime").textContent = `${Math.ceil(timeLeft)}s`;
+  document.getElementById("boardBestTime").textContent = `${bestTimes[currentLevel]}s`;
   document.getElementById("boardMessage").textContent = currentLevel === chapters.length - 1
     ? "All ten levels complete. The lost hour is yours."
     : "Level complete. Continue your journey through time.";
