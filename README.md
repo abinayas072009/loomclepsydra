@@ -19,4 +19,5 @@ On touch screens, use the on-screen arrows to move and the **JUMP** and
 
 Collect every colored thread in a chapter to unlock its Temporal Gate. Finish
 with more sand remaining to earn a higher star rating. Chapter stars are saved
-in the browser's local storage.
+in the browser's local storage, along with your fastest time per chapter. Use
+**RESET PROGRESS** on the chapter screen to clear both records.
