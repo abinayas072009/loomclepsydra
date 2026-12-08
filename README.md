@@ -10,6 +10,10 @@ required.
 - **W**, **Up**, or **Space**: jump
 - **E**: weave two seconds back into the time reserve
 - **R**: restart the current chapter
+- **P**: pause or resume a chapter
+
+The on-screen pause button is also available during play. The game pauses
+automatically when its browser tab is hidden; select **RESUME** when you return.
 
 Collect every colored thread in a chapter to unlock its Temporal Gate. Finish
 with more sand remaining to earn a higher star rating. Chapter stars are saved
