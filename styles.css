@@ -321,3 +321,12 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .manual-strip { align-items: start; flex-wrap: wrap; }
   .manual-strip button { margin-left: 42px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
