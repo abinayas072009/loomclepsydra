@@ -14,6 +14,8 @@ required.
 
 The on-screen pause button is also available during play. The game pauses
 automatically when its browser tab is hidden; select **RESUME** when you return.
+On touch screens, use the on-screen arrows to move and the **JUMP** and
+**WEAVE** buttons for actions.
 
 Collect every colored thread in a chapter to unlock its Temporal Gate. Finish
 with more sand remaining to earn a higher star rating. Chapter stars are saved
