@@ -174,6 +174,7 @@ window.addEventListener("keyup", (event) => {
 window.addEventListener("blur", () => {
   for (const key of Object.keys(keys)) delete keys[key];
   jumpPressed = false;
+  if (running) togglePause();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && running) togglePause();
