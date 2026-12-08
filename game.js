@@ -20,6 +20,7 @@ const starStorageKey = "loom-clepsydra-level-stars";
 const bestStars = loadBestStars();
 
 let running = false;
+let paused = false;
 let won = false;
 let failed = false;
 let loopStarted = false;
@@ -93,6 +94,7 @@ window.addEventListener("keydown", (event) => {
   keys[key] = true;
   if (key === " " && !introPage.hidden) return;
   if (key === " " || key.startsWith("arrow")) event.preventDefault();
+  if (key === "p" && !gameLayout.classList.contains("hidden")) togglePause();
   if (key === "r" && !gameLayout.classList.contains("hidden")) {
     failed = true;
     won = false;
@@ -163,6 +165,7 @@ function renderStars(element, score) {
 
 function showChapterSelect() {
   running = false;
+  paused = false;
   won = false;
   failed = false;
   gameLayout.classList.add("hidden");
@@ -171,6 +174,7 @@ function showChapterSelect() {
 
 function prepareLevel(level, eyebrow, title, buttonText) {
   currentLevel = level;
+  paused = false;
   won = false;
   failed = false;
   running = false;
@@ -246,6 +250,13 @@ function createLevel(level) {
 }
 
 function handleOverlayAction() {
+  if (paused) {
+    paused = false;
+    running = true;
+    overlay.classList.add("hidden");
+    lastTime = performance.now();
+    return;
+  }
   if (won && currentLevel === chapters.length - 1) {
     gameLayout.classList.add("hidden");
     introPage.hidden = false;
@@ -265,6 +276,25 @@ function handleOverlayAction() {
     running = true;
     lastTime = performance.now();
     showMessage(`${chapters[currentLevel].name} — BEGIN`);
+  }
+}
+
+function togglePause() {
+  if (running) {
+    running = false;
+    paused = true;
+    overlayEyebrow.textContent = "TIME HELD";
+    overlayTitle.textContent = "The hourglass rests";
+    startButton.textContent = "RESUME";
+    document.getElementById("overlayContent").hidden = false;
+    document.getElementById("completionBoard").hidden = true;
+    overlay.classList.remove("hidden");
+    startButton.focus();
+  } else if (paused) {
+    paused = false;
+    running = true;
+    overlay.classList.add("hidden");
+    lastTime = performance.now();
   }
 }
 
