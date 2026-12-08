@@ -121,7 +121,7 @@ canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-r
 
 .chapter-navigation { position: absolute; z-index: 3; top: 16px; right: 16px; display: flex; gap: 6px; }
 .chapter-navigation button { min-height: 31px; padding: 0 9px; border: 1px solid #49433a; color: #cabb9d; background: rgba(9,10,13,.85); cursor: pointer; font: 500 7px DM Mono, monospace; letter-spacing: .07em; }
-.chapter-navigation button:hover, .chapter-navigation button:focus-visible { border-color: #b19059; color: #f0d7a4; outline: none; }
+.chapter-navigation button:hover, .chapter-navigation button:focus-visible { border-color: #b19059; color: #f0d7a4; }
 .chapter-navigation button:disabled { color: #65646a; cursor: default; }
 
 .message {
@@ -214,6 +214,7 @@ canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-r
 
 .game-layout.hidden, .guide-modal.hidden { display: none; }
 .touch-controls { display: none; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .intro-page {
   min-height: calc(100vh - 112px);
@@ -268,7 +269,7 @@ canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-r
 .chapter-count { color: #b69a67; }
 .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .level-card { min-height: 65px; display: grid; grid-template-columns: 27px 1fr; grid-template-rows: 1fr 1fr 12px; align-items: center; padding: 6px 8px; border: 1px solid #292a31; color: inherit; background: linear-gradient(135deg, #131419, #0d0e12); font-family: inherit; text-align: left; cursor: pointer; transition: .2s; }
-.level-card:hover, .level-card:focus-visible { border-color: #88744f; background: linear-gradient(135deg, #1d1b19, #111217); outline: none; }
+.level-card:hover, .level-card:focus-visible { border-color: #88744f; background: linear-gradient(135deg, #1d1b19, #111217); }
 .level-card b { grid-row: 1 / span 2; color: #b99559; font: 500 11px DM Mono, monospace; }
 .level-card span { overflow: hidden; color: #c1bdaf; font: 500 7px DM Mono, monospace; letter-spacing: .04em; white-space: nowrap; text-overflow: ellipsis; }
 .level-card i { color: #72737c; font: italic 8px Inter, sans-serif; }
