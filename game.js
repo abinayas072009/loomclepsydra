@@ -11,6 +11,14 @@ if (!ctx) {
 }
 const W = canvas.width;
 const H = canvas.height;
+function configureCanvasResolution() {
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * scale);
+  canvas.height = Math.round(H * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+}
+configureCanvasResolution();
+window.addEventListener("resize", configureCanvasResolution);
 const keys = {};
 const colors = { amber: "#e8a45d", violet: "#9c82ce", cyan: "#67beb7" };
 const chapters = [
