@@ -70,6 +70,7 @@ document.getElementById("nextChapterButton").addEventListener("click", () => {
   }
 });
 document.getElementById("chapterSelectButton").addEventListener("click", showChapterSelect);
+document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("boardNextButton").addEventListener("click", () => {
   if (currentLevel === chapters.length - 1) showChapterSelect();
   else prepareLevel(currentLevel + 1);
@@ -94,7 +95,7 @@ window.addEventListener("keydown", (event) => {
   keys[key] = true;
   if (key === " " && !introPage.hidden) return;
   if (key === " " || key.startsWith("arrow")) event.preventDefault();
-  if (key === "p" && !gameLayout.classList.contains("hidden")) togglePause();
+  if (key === "p" && !event.repeat && !gameLayout.classList.contains("hidden")) togglePause();
   if (key === "r" && !gameLayout.classList.contains("hidden")) {
     failed = true;
     won = false;
@@ -168,6 +169,7 @@ function showChapterSelect() {
   paused = false;
   won = false;
   failed = false;
+  updatePauseButton();
   gameLayout.classList.add("hidden");
   introPage.hidden = false;
 }
@@ -187,6 +189,7 @@ function prepareLevel(level, eyebrow, title, buttonText) {
   player.vy = 0;
   player.grounded = false;
   player.weaveCooldown = 0;
+  updatePauseButton();
   jumpPressed = false;
   keys.a = keys.d = keys.w = keys[" "] = false;
   createLevel(level);
@@ -253,6 +256,7 @@ function handleOverlayAction() {
   if (paused) {
     paused = false;
     running = true;
+    updatePauseButton();
     overlay.classList.add("hidden");
     lastTime = performance.now();
     return;
@@ -274,6 +278,7 @@ function handleOverlayAction() {
     }
     overlay.classList.add("hidden");
     running = true;
+    updatePauseButton();
     lastTime = performance.now();
     showMessage(`${chapters[currentLevel].name} — BEGIN`);
   }
@@ -283,6 +288,7 @@ function togglePause() {
   if (running) {
     running = false;
     paused = true;
+    updatePauseButton();
     overlayEyebrow.textContent = "TIME HELD";
     overlayTitle.textContent = "The hourglass rests";
     startButton.textContent = "RESUME";
@@ -293,9 +299,18 @@ function togglePause() {
   } else if (paused) {
     paused = false;
     running = true;
+    updatePauseButton();
     overlay.classList.add("hidden");
     lastTime = performance.now();
   }
+}
+
+function updatePauseButton() {
+  const button = document.getElementById("pauseButton");
+  button.disabled = !running && !paused;
+  button.textContent = paused ? "RESUME" : "PAUSE";
+  button.setAttribute("aria-label", paused ? "Resume game" : "Pause game");
+  button.setAttribute("aria-pressed", String(paused));
 }
 
 function loop(now) {
@@ -408,6 +423,7 @@ function update(dt) {
 function completeLevel() {
   won = true;
   running = false;
+  updatePauseButton();
   const remainingRatio = timeLeft / levelTime;
   const stars = remainingRatio >= 0.6 ? 3 : remainingRatio >= 0.3 ? 2 : 1;
   bestStars[currentLevel] = Math.max(bestStars[currentLevel], stars);
@@ -441,6 +457,7 @@ function completeLevel() {
 function lose(text) {
   if (!running) return;
   running = false;
+  updatePauseButton();
   won = false;
   failed = true;
   overlayEyebrow.textContent = "THE THREAD CAME UNDONE";
