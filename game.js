@@ -71,6 +71,24 @@ document.getElementById("nextChapterButton").addEventListener("click", () => {
 });
 document.getElementById("chapterSelectButton").addEventListener("click", showChapterSelect);
 document.getElementById("pauseButton").addEventListener("click", togglePause);
+document.querySelectorAll(".touch-control").forEach((button) => {
+  const key = button.dataset.key;
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    if (!running) return;
+    if (key === "jump") {
+      if (player.grounded) jumpPressed = true;
+    } else {
+      keys[key] = true;
+    }
+  });
+  const release = () => {
+    if (key !== "jump") delete keys[key];
+  };
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+});
 document.getElementById("boardNextButton").addEventListener("click", () => {
   if (currentLevel === chapters.length - 1) showChapterSelect();
   else prepareLevel(currentLevel + 1);

@@ -213,6 +213,7 @@ canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-r
 }
 
 .game-layout.hidden, .guide-modal.hidden { display: none; }
+.touch-controls { display: none; }
 
 .intro-page {
   min-height: calc(100vh - 112px);
@@ -298,6 +299,10 @@ canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-r
 .guide-card > .primary-button { margin-top: 8px; }
 
 @media (max-width: 820px) {
+  .intro-page { min-height: calc(100vh - 64px); padding: 15px 18px 24px;     .touch-controls { grid-column: 1; display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #0d0e12; }
+    .touch-movement, .touch-actions { display: flex; gap: 8px; }
+    .touch-control { min-width: 54px; min-height: 46px; border: 1px solid #625641; border-radius: 4px; color: #e2d2ad; background: #17181d; font: 600 10px DM Mono, monospace; touch-action: none; user-select: none; }
+    .touch-control:active { border-color: var(--gold); background: #29251d; }
   .intro-page { min-height: calc(100vh - 64px); padding: 15px 18px 24px; }
   .intro-copy { grid-template-columns: 150px 1fr; min-height: 240px; }
   .intro-art { height: 190px; }
