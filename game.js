@@ -30,6 +30,7 @@ let levelTime = 60;
 let lastTime = 0;
 let cameraX = 0;
 let messageTimer = 0;
+let jumpPressed = false;
 let platforms = [];
 let threads = [];
 let hazards = [];
@@ -88,6 +89,7 @@ startButton.addEventListener("click", handleOverlayAction);
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
+  if (["w", "arrowup", " "].includes(key) && !keys[key] && running) jumpPressed = true;
   keys[key] = true;
   if (key === " " && !introPage.hidden) return;
   if (key === " " || key.startsWith("arrow")) event.preventDefault();
@@ -101,6 +103,10 @@ window.addEventListener("keydown", (event) => {
 });
 window.addEventListener("keyup", (event) => {
   delete keys[event.key.toLowerCase()];
+});
+window.addEventListener("blur", () => {
+  for (const key of Object.keys(keys)) delete keys[key];
+  jumpPressed = false;
 });
 
 function openGuide() {
@@ -177,6 +183,7 @@ function prepareLevel(level, eyebrow, title, buttonText) {
   player.vy = 0;
   player.grounded = false;
   player.weaveCooldown = 0;
+  jumpPressed = false;
   keys.a = keys.d = keys.w = keys[" "] = false;
   createLevel(level);
   updateInventory();
@@ -288,10 +295,11 @@ function update(dt) {
     player.vx *= 0.76;
   }
 
-  if ((keys.w || keys.arrowup || keys[" "]) && player.grounded) {
+  if (jumpPressed && player.grounded) {
     player.vy = -520;
     player.grounded = false;
   }
+  jumpPressed = false;
 
   player.vy += 1250 * dt;
   player.x += player.vx * dt;
