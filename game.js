@@ -1,5 +1,14 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+if (!ctx) {
+  const notice = document.createElement("p");
+  notice.className = "canvas-error";
+  notice.setAttribute("role", "alert");
+  notice.textContent = "This browser cannot run Loom Clepsydra because Canvas 2D is unavailable.";
+  canvas.after(notice);
+  canvas.hidden = true;
+  throw new Error("Canvas 2D is unavailable.");
+}
 const W = canvas.width;
 const H = canvas.height;
 const keys = {};

@@ -107,6 +107,7 @@ kbd { min-width: 21px; height: 21px; display: inline-grid; place-items: center; 
   overflow: hidden;
 }
 canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.canvas-error { max-width: 32rem; margin: 24px; color: #e6d6af; font-size: 14px; line-height: 1.6; }
 .vignette { pointer-events: none; position: absolute; inset: 0; box-shadow: inset 0 0 70px rgba(0,0,0,.82); }
 
 .hud {
