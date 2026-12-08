@@ -125,6 +125,10 @@ startButton.addEventListener("click", handleOverlayAction);
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
+  if (!guideModal.classList.contains("hidden")) {
+    if (key === "escape") closeGuide();
+    return;
+  }
   if (["w", "arrowup", " "].includes(key) && !keys[key] && running) jumpPressed = true;
   keys[key] = true;
   if (key === " " && !introPage.hidden) return;
@@ -136,7 +140,6 @@ window.addEventListener("keydown", (event) => {
     running = false;
     prepareLevel(currentLevel, "CHAPTER RESET", "Your threads are waiting to be rewoven.", "BEGIN AGAIN");
   }
-  if (key === "escape" && !guideModal.classList.contains("hidden")) closeGuide();
 });
 window.addEventListener("keyup", (event) => {
   delete keys[event.key.toLowerCase()];
