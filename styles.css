@@ -283,6 +283,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .manual-strip p { margin: 4px 0 0; color: #83838a; font-size: 9px; }
 .manual-strip button { border: 0; color: #c5a669; background: none; cursor: pointer; font: 500 8px DM Mono, monospace; letter-spacing: .1em; }
 .manual-strip button span { padding-left: 4px; font-size: 12px; }
+.manual-strip #resetProgressButton { color: #969198; }
 
 .guide-modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; background: rgba(3,4,6,.82); backdrop-filter: blur(7px); }
 .guide-card { position: relative; width: min(540px, 100%); padding: 30px clamp(20px, 5vw, 42px); border: 1px solid #4b463d; background: radial-gradient(ellipse at 90% 0, rgba(158,123,72,.12), transparent 42%), #111217; box-shadow: 0 24px 80px #000; }

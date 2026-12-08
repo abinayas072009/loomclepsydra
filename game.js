@@ -100,6 +100,14 @@ document.getElementById("boardReplayButton").addEventListener("click", () => pre
 document.getElementById("boardSelectButton").addEventListener("click", showChapterSelect);
 document.getElementById("guideButton").addEventListener("click", openGuide);
 document.getElementById("guideButtonBottom").addEventListener("click", openGuide);
+document.getElementById("resetProgressButton").addEventListener("click", () => {
+  if (!window.confirm("Clear all saved chapter stars and best times?")) return;
+  bestStars.fill(0);
+  bestTimes.fill(null);
+  saveBestStars();
+  saveBestTimes();
+  updateLevelCards();
+});
 document.getElementById("closeGuide").addEventListener("click", closeGuide);
 document.getElementById("guidePlayButton").addEventListener("click", () => {
   closeGuide(false);
