@@ -51,6 +51,7 @@ const overlayEyebrow = document.getElementById("overlayEyebrow");
 const overlayTitle = document.getElementById("overlayTitle");
 const startButton = document.getElementById("startButton");
 const guideModal = document.getElementById("guideModal");
+let guideReturnFocus = null;
 
 function launchLevel(level) {
   introPage.hidden = true;
@@ -99,11 +100,26 @@ document.getElementById("guideButton").addEventListener("click", openGuide);
 document.getElementById("guideButtonBottom").addEventListener("click", openGuide);
 document.getElementById("closeGuide").addEventListener("click", closeGuide);
 document.getElementById("guidePlayButton").addEventListener("click", () => {
-  closeGuide();
+  closeGuide(false);
   launchLevel(0);
+  startButton.focus();
 });
 guideModal.addEventListener("click", (event) => {
   if (event.target === guideModal) closeGuide();
+});
+guideModal.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const focusable = [...guideModal.querySelectorAll("button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex='-1'])")];
+  if (focusable.length === 0) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 startButton.addEventListener("click", handleOverlayAction);
 
@@ -134,12 +150,14 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function openGuide() {
+  guideReturnFocus = document.activeElement;
   guideModal.classList.remove("hidden");
   document.getElementById("closeGuide").focus();
 }
 
-function closeGuide() {
+function closeGuide(restoreFocus = true) {
   guideModal.classList.add("hidden");
+  if (restoreFocus && guideReturnFocus && guideReturnFocus.isConnected) guideReturnFocus.focus();
 }
 
 function loadBestStars() {
