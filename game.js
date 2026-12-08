@@ -111,6 +111,9 @@ window.addEventListener("blur", () => {
   for (const key of Object.keys(keys)) delete keys[key];
   jumpPressed = false;
 });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && running) togglePause();
+});
 
 function openGuide() {
   guideModal.classList.remove("hidden");
